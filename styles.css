@@ -1,0 +1,1866 @@
+/* ==========================================================================
+   小晴鐘 · 日系粉彩手繪風天氣時鐘 (iPad mini 4 / Safari 15 相容優化)
+   目標解析度：1024 x 768 橫放無捲動滿版，同時相容桌機與直放螢幕
+   ========================================================================== */
+
+:root {
+  --bg-top: #D9EEFF;
+  --bg-mid: #EEF7FF;
+  --bg-bottom: #FFF5E6;
+
+  --ink: #5A453E;
+  --ink-soft: #856E66;
+  --ink-muted: #A48F86;
+
+  --card-bg: rgba(255, 253, 248, 0.92);
+  --card-inner: #FFF8EE;
+  --card-border: rgba(114, 88, 79, 0.22);
+  --card-dashed: rgba(162, 132, 120, 0.26);
+  --card-lip: rgba(124, 98, 88, 0.11);
+  --card-shadow: rgba(110, 92, 84, 0.10);
+
+  --pill-bg: rgba(255, 253, 248, 0.88);
+  --pill-hover: #FFFFFF;
+
+  --accent-primary: #FF94A8;
+  --accent-primary-soft: #FFE4EA;
+  --accent-sun: #FFBE5C;
+  --accent-sun-soft: #FFF1D0;
+  --accent-sky: #6BBBF7;
+  --accent-sky-soft: #E3F3FF;
+  --accent-mint: #6DC9A8;
+  --accent-mint-soft: #E2F7EE;
+  --accent-lav: #A799EB;
+  --accent-lav-soft: #EFEBFF;
+
+  --today-bg: #FFF5E2;
+  --today-border: #F5B86E;
+
+  --temp-bar-track: #EFE7DF;
+  --temp-bar-fill: linear-gradient(90deg, #7CC8F8 0%, #FFE07D 55%, #FF96A7 100%);
+
+  --font-ui: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'M PLUS Rounded 1c', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-num: 'Fredoka', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+}
+
+/* --- 動態 / 手動主題色盤 --- */
+body[data-theme="morning"] {
+  --bg-top: #FFE7DC;
+  --bg-mid: #FFF4E8;
+  --bg-bottom: #FFF9EE;
+  --accent-primary: #FF8FA3;
+  --accent-primary-soft: #FFE3E9;
+  --today-bg: #FFF3E0;
+  --today-border: #F4AD7A;
+}
+
+body[data-theme="day"],
+body[data-theme="sky"] {
+  --bg-top: #D6EDFF;
+  --bg-mid: #ECF7FF;
+  --bg-bottom: #FFF6E8;
+}
+
+body[data-theme="rain"] {
+  --bg-top: #D4E6F2;
+  --bg-mid: #E7F2F8;
+  --bg-bottom: #F2F7F6;
+  --accent-primary: #6AAED9;
+  --accent-primary-soft: #DFEFFA;
+  --today-bg: #EAF5FC;
+  --today-border: #8CC2E8;
+}
+
+body[data-theme="sunset"] {
+  --bg-top: #F7D8EC;
+  --bg-mid: #FDE7DF;
+  --bg-bottom: #FFF4E1;
+  --accent-primary: #F28C8C;
+  --accent-primary-soft: #FFE3E0;
+  --today-bg: #FFF0E4;
+  --today-border: #F2A586;
+}
+
+body[data-theme="peach"] {
+  --bg-top: #FFE0EA;
+  --bg-mid: #FFF0F4;
+  --bg-bottom: #FFF8EE;
+  --accent-primary: #FF86A4;
+  --accent-primary-soft: #FFE0EA;
+  --today-bg: #FFF0F3;
+  --today-border: #F6A4B8;
+}
+
+body[data-theme="mint"] {
+  --bg-top: #D7F3E8;
+  --bg-mid: #EBF9F3;
+  --bg-bottom: #FFF9EC;
+  --accent-primary: #5DC29E;
+  --accent-primary-soft: #DCF5EB;
+  --today-bg: #EBF9F2;
+  --today-border: #86D1B4;
+}
+
+body[data-theme="lavender"] {
+  --bg-top: #E5E0FF;
+  --bg-mid: #F2EFFF;
+  --bg-bottom: #FFF6F9;
+  --accent-primary: #9988E6;
+  --accent-primary-soft: #EBE6FF;
+  --today-bg: #F3EFFF;
+  --today-border: #B5A7EE;
+}
+
+/* 柔和星空暖夜（傍晚到休眠前使用，護眼又溫馨） */
+body[data-theme="evening"] {
+  --bg-top: #262C4A;
+  --bg-mid: #32395C;
+  --bg-bottom: #434469;
+
+  --ink: #FFF6E8;
+  --ink-soft: #D7CECA;
+  --ink-muted: #ABA3B8;
+
+  --card-bg: rgba(54, 59, 92, 0.88);
+  --card-inner: rgba(68, 74, 112, 0.85);
+  --card-border: rgba(255, 240, 214, 0.20);
+  --card-dashed: rgba(255, 232, 198, 0.18);
+  --card-lip: rgba(15, 18, 34, 0.36);
+  --card-shadow: rgba(12, 15, 30, 0.28);
+
+  --pill-bg: rgba(58, 63, 98, 0.86);
+  --pill-hover: rgba(74, 80, 120, 0.95);
+
+  --accent-primary: #FFB2C1;
+  --accent-primary-soft: rgba(255, 178, 193, 0.20);
+  --accent-sun: #FFE082;
+  --accent-sun-soft: rgba(255, 224, 130, 0.20);
+  --accent-sky: #8FD0FF;
+  --accent-sky-soft: rgba(143, 208, 255, 0.20);
+  --accent-mint: #8CE0BE;
+  --accent-mint-soft: rgba(140, 224, 190, 0.20);
+  --accent-lav: #C4BAFF;
+  --accent-lav-soft: rgba(196, 186, 255, 0.20);
+
+  --today-bg: rgba(83, 86, 128, 0.90);
+  --today-border: #FFD88A;
+  --temp-bar-track: rgba(255, 255, 255, 0.14);
+}
+
+/* --- 基礎重設（Safari 15 安全） --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+  transition: background 0.8s ease, color 0.4s ease;
+}
+
+/* --- 背景手繪裝飾（柔和雲朵與星點） --- */
+.bg-decor {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-cloud {
+  position: absolute;
+  opacity: 0.48;
+  transition: opacity 0.6s ease;
+}
+
+body[data-theme="evening"] .bg-cloud {
+  opacity: 0.12;
+}
+
+.bg-cloud-1 {
+  width: 190px;
+  top: 4%;
+  left: -30px;
+  animation: bgDrift 26s ease-in-out infinite alternate;
+}
+
+.bg-cloud-2 {
+  width: 150px;
+  top: 12%;
+  right: -18px;
+  animation: bgDrift 32s ease-in-out infinite alternate-reverse;
+}
+
+.bg-cloud-3 {
+  width: 120px;
+  bottom: 24%;
+  left: 43%;
+  opacity: 0.28;
+  animation: bgDrift 28s ease-in-out infinite alternate;
+}
+
+.bg-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+body[data-theme="evening"] .bg-stars {
+  opacity: 0.85;
+}
+
+.bg-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #FFF3BD;
+  animation: starTwinkle 3.8s ease-in-out infinite;
+}
+
+/* 柔和手帳微點質感 */
+.bg-dots {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(130, 102, 92, 0.065) 1.4px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+
+body[data-theme="evening"] .bg-dots {
+  background-image: radial-gradient(rgba(255, 245, 220, 0.05) 1.2px, transparent 1.2px);
+}
+
+/* --- 主舞台容器（1024x768 完美滿版，大螢幕自動置中不拉歪） --- */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: 1220px;
+  max-height: 860px;
+  margin: 0 auto;
+  padding: 14px 18px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 大於 860px 高的桌機螢幕垂直置中 */
+@media (min-height: 880px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* --- 頂部列 (Top Bar) --- */
+.top-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--card-border);
+  background: var(--pill-bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--card-lip), 0 5px 12px var(--card-shadow);
+  transition: transform 0.15s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+
+.pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--card-lip);
+}
+
+.city-pill {
+  padding: 0 15px 0 12px;
+}
+
+.city-pin {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.city-caret {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-left: 1px;
+}
+
+.advice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 2px dashed var(--card-dashed);
+  background: var(--pill-bg);
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.schedule-pill {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding: 0 13px;
+}
+
+.schedule-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-mint);
+  flex: 0 0 auto;
+}
+
+.schedule-dot.off {
+  background: var(--ink-muted);
+  opacity: 0.5;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.ui-icon {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.icon-btn.spinning .btn-spin-target {
+  animation: spin360 0.85s linear infinite;
+}
+
+/* --- 中央主區 (時鐘卡 + 當天天氣卡) --- */
+.main-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+}
+
+.kawaii-card {
+  position: relative;
+  border-radius: 30px;
+  background: var(--card-bg);
+  border: 2.5px solid var(--card-border);
+  box-shadow: 0 6px 0 var(--card-lip), 0 14px 28px var(--card-shadow);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 內側可愛手帳縫線邊框 */
+.kawaii-card::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  bottom: 7px;
+  left: 7px;
+  border-radius: 23px;
+  border: 1.5px dashed var(--card-dashed);
+  pointer-events: none;
+}
+
+/* --- 左側：巨型可愛時鐘卡 --- */
+.clock-card {
+  flex: 1.12 1 0;
+  min-width: 0;
+  justify-content: space-between;
+  padding: 20px 24px 18px;
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.date-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.date-text {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.weekday-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--accent-primary-soft);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  border: 1.8px solid rgba(255, 148, 168, 0.35);
+}
+
+.period-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-sun-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.clock-hero {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  padding: 4px 0;
+}
+
+.clock-digits-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.clock-hm {
+  font-family: var(--font-num);
+  font-size: clamp(86px, 12.6vw, 134px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-shadow: 0 4px 0 rgba(120, 92, 82, 0.08);
+}
+
+.clock-colon {
+  display: inline-block;
+  margin: 0 2px;
+  color: var(--accent-primary);
+  animation: colonPulse 2s ease-in-out infinite;
+}
+
+.clock-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin-left: 8px;
+  gap: 7px;
+  align-self: center;
+}
+
+.clock-sec-pill {
+  font-family: var(--font-num);
+  font-size: 27px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  padding: 6px 11px;
+  border-radius: 14px;
+  background: var(--accent-sky-soft);
+  color: var(--ink);
+  border: 1.8px solid rgba(107, 187, 247, 0.34);
+}
+
+.clock-ampm-pill {
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--accent-lav-soft);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.clock-ampm-pill.hidden,
+.clock-sec-pill.hidden {
+  display: none;
+}
+
+.clock-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 18px;
+  background: var(--card-inner);
+  border: 1.5px solid var(--card-border);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.sun-times {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sun-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.update-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-mint);
+}
+
+.status-dot.stale {
+  background: var(--accent-sun);
+}
+
+.status-dot.error {
+  background: var(--accent-primary);
+}
+
+/* --- 右側：當天天氣、氣溫與濕度卡 --- */
+.weather-card {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: space-between;
+  padding: 20px 22px 18px;
+  gap: 10px;
+}
+
+.weather-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.weather-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.weather-city-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-mint-soft);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 1.5px solid rgba(109, 201, 168, 0.36);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.2s ease;
+}
+
+.weather-city-tag:active {
+  transform: scale(0.95);
+}
+
+.weather-city-tag.is-preview {
+  background: var(--accent-primary-soft);
+  border-color: rgba(255, 148, 168, 0.48);
+}
+
+.weather-hero {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-icon-wrap {
+  width: 184px;
+  height: 178px;
+  flex: 0 0 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.hero-icon-wrap.tap-pop {
+  animation: wmTapPop 0.38s ease;
+}
+
+.wm-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-temp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.current-temp-row {
+  display: flex;
+  align-items: flex-start;
+  line-height: 0.92;
+}
+
+.current-temp {
+  font-family: var(--font-num);
+  font-size: clamp(68px, 8.2vw, 88px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.current-temp-unit {
+  font-family: var(--font-num);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  margin-left: 2px;
+}
+
+.weather-desc-pill {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: var(--accent-sky-soft);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  border: 1.8px solid rgba(107, 187, 247, 0.34);
+}
+
+.today-hilo {
+  margin-top: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hi-val {
+  color: #E86F7E;
+}
+
+.lo-val {
+  color: #4D98D8;
+}
+
+body[data-theme="evening"] .hi-val {
+  color: #FFADBA;
+}
+
+body[data-theme="evening"] .lo-val {
+  color: #96D4FF;
+}
+
+/* 濕度 / 體感 / 降雨 三個可愛粉彩氣泡小卡 */
+.metrics-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metric-bubble {
+  border-radius: 20px;
+  padding: 11px 11px 10px;
+  border: 1.8px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  min-height: 110px;
+}
+
+.metric-humidity {
+  background: var(--accent-sky-soft);
+}
+
+.metric-apparent {
+  background: var(--accent-sun-soft);
+}
+
+.metric-rain {
+  background: var(--accent-mint-soft);
+}
+
+.metric-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.metric-value {
+  font-family: var(--font-num);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0;
+}
+
+.metric-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.humidity-bar-track {
+  width: 82%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  margin: 2px 0 3px;
+}
+
+body[data-theme="evening"] .humidity-bar-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.humidity-bar-fill {
+  height: 100%;
+  width: 50%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #87D4FF, #5FA8F5);
+  transition: width 0.6s ease;
+}
+
+/* --- 底部：未來一星期天氣預報條 --- */
+.forecast-section {
+  flex: 0 0 226px;
+  padding: 13px 16px 14px;
+  gap: 10px;
+}
+
+.forecast-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.forecast-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.forecast-range-note {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.forecast-grid {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.day-card {
+  border-radius: 20px;
+  background: var(--card-inner);
+  border: 2px solid var(--card-border);
+  padding: 8px 6px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  min-width: 0;
+}
+
+.day-card.is-today {
+  background: var(--today-bg);
+  border-color: var(--today-border);
+  box-shadow: 0 3px 0 rgba(240, 170, 96, 0.22);
+}
+
+.day-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.18;
+}
+
+.day-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.day-card.is-today .day-name {
+  color: #D96B43;
+}
+
+body[data-theme="evening"] .day-card.is-today .day-name {
+  color: #FFE082;
+}
+
+.day-date {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 1px;
+}
+
+.day-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-pop {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #4D98D8;
+  height: 15px;
+  line-height: 15px;
+}
+
+body[data-theme="evening"] .day-pop {
+  color: #93D3FF;
+}
+
+.day-pop.dry {
+  opacity: 0.56;
+  color: var(--ink-muted);
+}
+
+.day-bar-wrap {
+  width: 82%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--temp-bar-track);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--temp-bar-fill);
+  min-width: 16%;
+}
+
+.day-temps {
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1.1;
+}
+
+.day-hi {
+  color: var(--ink);
+}
+
+.day-lo {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* --- 可愛 SVG 動畫 --- */
+.kw-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kw-float {
+  animation: kwFloat 4.2s ease-in-out infinite;
+}
+
+.kw-float-alt {
+  animation: kwFloat 5.1s ease-in-out infinite reverse;
+}
+
+.kw-spin-slow {
+  transform-origin: 70px 70px;
+  animation: kwSpin 28s linear infinite;
+}
+
+.kw-spin-slow-sun {
+  transform-origin: 89.6px 52px;
+  animation: kwSpin 30s linear infinite;
+}
+
+.kw-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.kw-drift {
+  animation: fogDrift 4.8s ease-in-out infinite alternate;
+}
+
+.kw-drop-a {
+  animation: rainFall 1.9s ease-in-out infinite;
+}
+
+.kw-drop-b {
+  animation: rainFall 1.9s ease-in-out 0.75s infinite;
+}
+
+.kw-bolt {
+  animation: boltFlash 2.6s ease-in-out infinite;
+}
+
+.kw-spin-slow-hot {
+  transform-origin: 34px 34px;
+  animation: kwSpin 24s linear infinite;
+}
+
+/* --- 香港天氣先生專屬動態動畫 --- */
+.wm-shiver {
+  transform-origin: 90px 140px;
+  animation: wmShiver 0.32s linear infinite;
+}
+
+.wm-shiver-lines {
+  animation: wmShiverLines 0.5s ease-in-out infinite alternate;
+}
+
+.wm-breath {
+  transform-origin: 104px 86px;
+  animation: wmBreath 2.4s ease-in-out infinite;
+}
+
+.wm-fan {
+  transform-origin: 122px 104px;
+  animation: wmFan 0.55s ease-in-out infinite alternate;
+}
+
+.wm-sweat {
+  animation: wmSweat 1.8s ease-in-out infinite;
+}
+
+.wm-umbrella-sway {
+  transform-origin: 120px 112px;
+  animation: wmUmbrellaSway 2.8s ease-in-out infinite alternate;
+}
+
+.wm-wind-lean {
+  transform-origin: 90px 154px;
+  animation: wmWindLean 1.6s ease-in-out infinite alternate;
+}
+
+.wm-flutter {
+  transform-origin: 98px 102px;
+  animation: wmFlutter 0.45s ease-in-out infinite alternate;
+}
+
+.wm-wind-gust {
+  animation: wmWindGust 1.5s linear infinite;
+}
+
+.wm-wipe {
+  transform-origin: 65px 106px;
+  animation: wmWipe 1.8s ease-in-out infinite alternate;
+}
+
+.wm-fog-drift {
+  animation: fogDrift 4.4s ease-in-out infinite alternate;
+}
+
+.wm-bounce {
+  transform-origin: 90px 154px;
+  animation: wmBounce 1.7s ease-in-out infinite;
+}
+
+.wm-wave {
+  transform-origin: 114px 108px;
+  animation: wmWave 1.1s ease-in-out infinite alternate;
+}
+
+.wm-sway {
+  transform-origin: 90px 154px;
+  animation: wmSway 3.4s ease-in-out infinite alternate;
+}
+
+.wm-steam {
+  animation: wmSteam 2.2s ease-in-out infinite;
+}
+
+.wm-zzz {
+  animation: wmZzz 2.6s ease-in-out infinite;
+}
+
+/* 省電 / 夜間模式停止全部裝飾動畫，幫 iPad mini 4 A8 晶片減負降溫！ */
+body.low-power-anim .bg-cloud,
+body.low-power-anim .bg-star,
+body.low-power-anim .kw-float,
+body.low-power-anim .kw-float-alt,
+body.low-power-anim .kw-spin-slow,
+body.low-power-anim .kw-spin-slow-sun,
+body.low-power-anim .kw-spin-slow-hot,
+body.low-power-anim .kw-twinkle,
+body.low-power-anim .kw-drift,
+body.low-power-anim .kw-drop-a,
+body.low-power-anim .kw-drop-b,
+body.low-power-anim .kw-bolt,
+body.low-power-anim .clock-colon,
+body.low-power-anim .wm-shiver,
+body.low-power-anim .wm-shiver-lines,
+body.low-power-anim .wm-breath,
+body.low-power-anim .wm-fan,
+body.low-power-anim .wm-sweat,
+body.low-power-anim .wm-umbrella-sway,
+body.low-power-anim .wm-wind-lean,
+body.low-power-anim .wm-flutter,
+body.low-power-anim .wm-wind-gust,
+body.low-power-anim .wm-wipe,
+body.low-power-anim .wm-fog-drift,
+body.low-power-anim .wm-bounce,
+body.low-power-anim .wm-wave,
+body.low-power-anim .wm-sway,
+body.low-power-anim .wm-steam,
+body.low-power-anim .wm-zzz,
+body.night-sleeping .bg-cloud,
+body.night-sleeping .bg-star,
+body.night-sleeping .kw-float,
+body.night-sleeping .kw-float-alt,
+body.night-sleeping .kw-spin-slow,
+body.night-sleeping .kw-spin-slow-sun,
+body.night-sleeping .kw-spin-slow-hot,
+body.night-sleeping .kw-twinkle,
+body.night-sleeping .kw-drift,
+body.night-sleeping .kw-drop-a,
+body.night-sleeping .kw-drop-b,
+body.night-sleeping .kw-bolt,
+body.night-sleeping .clock-colon,
+body.night-sleeping .wm-shiver,
+body.night-sleeping .wm-shiver-lines,
+body.night-sleeping .wm-breath,
+body.night-sleeping .wm-fan,
+body.night-sleeping .wm-sweat,
+body.night-sleeping .wm-umbrella-sway,
+body.night-sleeping .wm-wind-lean,
+body.night-sleeping .wm-flutter,
+body.night-sleeping .wm-wind-gust,
+body.night-sleeping .wm-wipe,
+body.night-sleeping .wm-fog-drift,
+body.night-sleeping .wm-bounce,
+body.night-sleeping .wm-wave,
+body.night-sleeping .wm-sway,
+body.night-sleeping .wm-steam,
+body.night-sleeping .wm-zzz {
+  animation: none !important;
+}
+
+/* --- 夜間暫時查看浮動條 (Peek Banner) --- */
+.peek-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translate(-50%, -130%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 16px;
+  border-radius: 999px;
+  background: rgba(42, 44, 68, 0.94);
+  color: #FFF5E4;
+  border: 2px solid rgba(255, 224, 150, 0.35);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.32s ease;
+}
+
+.peek-banner.visible {
+  transform: translate(-50%, 0);
+}
+
+.peek-action-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #FFE082;
+  color: #4A3932;
+}
+
+.peek-action-btn.ghost {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFF5E4;
+}
+
+/* --- 夜間按時間省電覆蓋層 (Night Power-Saving Overlay) --- */
+.night-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  background: #040508;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+  cursor: pointer;
+}
+
+.night-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.night-clock-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #5E5952;
+  transition: transform 1.8s ease;
+}
+
+.night-moon-wrap {
+  width: 54px;
+  height: 54px;
+  color: #776B53;
+  margin-bottom: 6px;
+}
+
+.night-moon-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.night-time {
+  font-family: var(--font-num);
+  font-size: clamp(92px, 14vw, 142px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #5C5852;
+}
+
+.night-meta {
+  margin-top: 14px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #46433E;
+  letter-spacing: 0.03em;
+}
+
+.night-hint {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  color: #2E2D2B;
+  white-space: nowrap;
+}
+
+/* 純黑待機模式 */
+.night-overlay.style-black .night-clock-box {
+  display: none;
+}
+
+.night-overlay.style-black .night-hint {
+  color: #1B1B1D;
+}
+
+/* --- 可愛手帳風設定面板 (Settings Modal) --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 80;
+  background: rgba(45, 36, 38, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90%;
+  background: #FFFDF8;
+  color: #5A453E;
+  border-radius: 30px;
+  border: 3px solid rgba(114, 88, 79, 0.26);
+  box-shadow: 0 20px 50px rgba(45, 32, 28, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.24s ease;
+}
+
+.modal-backdrop.open .modal-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px 12px;
+  background: linear-gradient(90deg, #EAF6FF, #FFF4E8);
+  border-bottom: 2px dashed rgba(130, 102, 92, 0.2);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(114, 88, 79, 0.22);
+  background: #FFFFFF;
+  color: #5A453E;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 22px 0;
+  background: #FFFDF8;
+}
+
+.tab-btn {
+  flex: 1 1 0;
+  padding: 9px 10px;
+  border-radius: 16px 16px 0 0;
+  border: 2px solid rgba(114, 88, 79, 0.16);
+  border-bottom: none;
+  background: #F7F1E9;
+  color: #856E66;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #FFFFFF;
+  color: #5A453E;
+  border-color: rgba(114, 88, 79, 0.26);
+  position: relative;
+  top: 2px;
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 22px 22px;
+  background: #FFFFFF;
+  border-top: 2px solid rgba(114, 88, 79, 0.16);
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+.setting-group {
+  background: #FFF9F1;
+  border: 1.8px solid rgba(114, 88, 79, 0.16);
+  border-radius: 20px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.setting-group-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #5A453E;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.setting-desc {
+  font-size: 13px;
+  color: #8A746B;
+  line-height: 1.5;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.text-input,
+.time-input,
+.select-input {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  color: #5A453E;
+  background: #FFFFFF;
+  border: 2px solid rgba(114, 88, 79, 0.24);
+  border-radius: 14px;
+  padding: 8px 13px;
+  outline: none;
+}
+
+.text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.text-input:focus,
+.time-input:focus,
+.select-input:focus {
+  border-color: #FF94A8;
+}
+
+.action-btn {
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 14px;
+  border: 2px solid rgba(114, 88, 79, 0.22);
+  background: #FFE4EA;
+  color: #5A453E;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.action-btn.sky {
+  background: #E2F3FF;
+}
+
+.action-btn.mint {
+  background: #DFF6EB;
+}
+
+.action-btn.dark {
+  background: #3B4063;
+  color: #FFF6E8;
+  border-color: #2B2F4D;
+}
+
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip-btn {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.8px solid rgba(114, 88, 79, 0.20);
+  background: #FFFFFF;
+  color: #5A453E;
+  cursor: pointer;
+}
+
+.chip-btn.selected {
+  background: #FFE0EA;
+  border-color: #FF8DA5;
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  border-radius: 13px;
+  border: 1.8px solid rgba(114, 88, 79, 0.16);
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5A453E;
+  text-align: left;
+}
+
+.search-result-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9A847A;
+}
+
+/* 可愛切換開關 (Toggle Switch) */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #DFD5CC;
+  border-radius: 999px;
+  transition: background-color 0.22s ease;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition: transform 0.22s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: #FF94A8;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+/* 指南卡片樣式 */
+.guide-step {
+  background: #FFF9F1;
+  border: 1.8px solid rgba(114, 88, 79, 0.18);
+  border-radius: 18px;
+  padding: 13px 15px;
+}
+
+.guide-step h4 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  color: #5A453E;
+}
+
+.guide-step p,
+.guide-step li {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #776058;
+}
+
+.guide-step ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.guide-warning {
+  background: #FFF0F3;
+  border-color: rgba(255, 134, 164, 0.45);
+}
+
+/* Toast 提示 */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 80px);
+  z-index: 95;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(90, 69, 62, 0.94);
+  color: #FFFDF8;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s ease;
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+}
+
+/* --- Keyframes --- */
+@keyframes kwFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes kwSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes fogDrift {
+  from { transform: translateX(-4px); }
+  to { transform: translateX(5px); }
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-3px); opacity: 0.35; }
+  45% { opacity: 1; }
+  100% { transform: translateY(7px); opacity: 0.25; }
+}
+
+@keyframes boltFlash {
+  0%, 72%, 100% { opacity: 1; }
+  78% { opacity: 0.35; }
+  84% { opacity: 1; }
+}
+
+@keyframes colonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes bgDrift {
+  from { transform: translateX(0px) translateY(0px); }
+  to { transform: translateX(18px) translateY(-6px); }
+}
+
+@keyframes spin360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- 香港天氣先生動畫 Keyframes --- */
+@keyframes wmShiver {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  25%  { transform: translate(-2.6px, 0.8px) rotate(-1.6deg); }
+  50%  { transform: translate(2.6px, -0.5px) rotate(1.6deg); }
+  75%  { transform: translate(-2px, 0.6px) rotate(-1.2deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes wmShiverLines {
+  from { opacity: 0.35; transform: scaleX(0.96); }
+  to   { opacity: 0.95; transform: scaleX(1.04); }
+}
+
+@keyframes wmBreath {
+  0%   { opacity: 0; transform: translate(0px, 2px) scale(0.55); }
+  35%  { opacity: 0.92; transform: translate(6px, -3px) scale(1); }
+  80%  { opacity: 0.5; transform: translate(14px, -8px) scale(1.12); }
+  100% { opacity: 0; transform: translate(18px, -11px) scale(1.18); }
+}
+
+@keyframes wmFan {
+  from { transform: rotate(-16deg); }
+  to   { transform: rotate(15deg); }
+}
+
+@keyframes wmSweat {
+  0%   { transform: translateY(-2px); opacity: 0.35; }
+  40%  { opacity: 1; }
+  100% { transform: translateY(7px); opacity: 0.2; }
+}
+
+@keyframes wmUmbrellaSway {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+
+@keyframes wmWindLean {
+  from { transform: rotate(10deg) translateX(2px); }
+  to   { transform: rotate(19deg) translateX(7px); }
+}
+
+@keyframes wmFlutter {
+  from { transform: rotate(-8deg) scaleX(0.95); }
+  to   { transform: rotate(9deg) scaleX(1.06); }
+}
+
+@keyframes wmWindGust {
+  0%   { transform: translateX(-10px); opacity: 0.15; }
+  45%  { opacity: 0.9; }
+  100% { transform: translateX(18px); opacity: 0.1; }
+}
+
+@keyframes wmWipe {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(7deg); }
+}
+
+@keyframes wmBounce {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  45%      { transform: translateY(-6px) scaleY(1.03); }
+  75%      { transform: translateY(1px) scaleY(0.98); }
+}
+
+@keyframes wmWave {
+  from { transform: rotate(-11deg); }
+  to   { transform: rotate(13deg); }
+}
+
+@keyframes wmSway {
+  from { transform: rotate(-2.2deg); }
+  to   { transform: rotate(2.2deg); }
+}
+
+@keyframes wmSteam {
+  0%   { transform: translateY(3px); opacity: 0.15; }
+  50%  { opacity: 0.85; }
+  100% { transform: translateY(-7px); opacity: 0.1; }
+}
+
+@keyframes wmZzz {
+  0%   { transform: translate(0px, 4px) scale(0.9); opacity: 0.25; }
+  50%  { transform: translate(4px, -4px) scale(1.05); opacity: 0.95; }
+  100% { transform: translate(8px, -10px) scale(1.1); opacity: 0.2; }
+}
+
+@keyframes wmTapPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.09) translateY(-4px); }
+  100% { transform: scale(1); }
+}
+
+/* --- 響應式微調：直放或小於 860px 寬 --- */
+@media (max-width: 860px) {
+  html, body {
+    overflow-y: auto;
+  }
+  .app-shell {
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+  }
+  .main-stage {
+    flex-direction: column;
+  }
+  .advice-pill {
+    display: none;
+  }
+  .forecast-section {
+    flex: 0 0 auto;
+  }
+  .forecast-grid {
+    grid-template-columns: repeat(7, minmax(96px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+}
+
+/* 橫向較矮螢幕微調（如舊瀏覽器工具列尚未隱藏時） */
+@media (max-height: 700px) and (min-width: 861px) {
+  .app-shell {
+    padding: 10px 14px 10px;
+    gap: 9px;
+  }
+  .forecast-section {
+    flex: 0 0 200px;
+    padding: 10px 14px;
+  }
+  .hero-icon-wrap {
+    width: 124px;
+    height: 124px;
+    flex: 0 0 124px;
+  }
+  .metric-bubble {
+    min-height: 92px;
+    padding: 8px;
+  }
+  .metric-value {
+    font-size: 24px;
+  }
+  .day-icon {
+    width: 42px;
+    height: 42px;
+  }
+}

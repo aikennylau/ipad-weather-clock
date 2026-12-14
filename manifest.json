@@ -1,0 +1,25 @@
+{
+  "name": "小晴鐘 · 可愛天氣時鐘",
+  "short_name": "小晴鐘",
+  "description": "專為 iPad mini 4 打造的日系粉彩手繪風天氣時鐘 Display，含即時氣溫、濕度、未來一週預報與夜間按時間省電模式。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#FFF9F0",
+  "theme_color": "#E6F4FF",
+  "icons": [
+    {
+      "src": "icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

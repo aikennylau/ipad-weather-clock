@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="小晴鐘">
+  <meta name="theme-color" content="#E6F4FF">
+  <title>小晴鐘 · 可愛天氣時鐘</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body data-theme="day">
+
+  <!-- 柔和手繪雲朵與星空背景裝飾 -->
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-cloud bg-cloud-1" viewBox="0 0 200 100">
+      <path d="M 38 82 C 18 82 8 70 10 56 C 12 43 24 34 38 35 C 44 16 64 8 84 12 C 100 15 112 26 116 39 C 128 33 146 37 154 49 C 169 50 180 61 178 74 C 176 81 168 82 158 82 Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="bg-cloud bg-cloud-2" viewBox="0 0 180 90">
+      <path d="M 34 74 C 17 74 9 63 11 51 C 13 39 24 31 36 32 C 42 15 62 9 80 14 C 94 17 104 27 108 38 C 122 33 139 40 144 54 C 156 56 163 65 160 72 C 158 75 150 74 140 74 Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="bg-cloud bg-cloud-3" viewBox="0 0 160 80">
+      <path d="M 30 66 C 16 66 8 56 10 46 C 12 36 22 29 33 30 C 39 16 55 10 72 14 C 85 17 94 26 98 36 C 110 32 125 38 129 50 C 139 52 145 59 142 65 Z" fill="#FFFFFF"/>
+    </svg>
+    <div class="bg-stars">
+      <span class="bg-star" style="top:12%;left:14%;width:5px;height:5px;animation-delay:0s;"></span>
+      <span class="bg-star" style="top:24%;left:32%;width:4px;height:4px;animation-delay:1.1s;"></span>
+      <span class="bg-star" style="top:10%;left:52%;width:6px;height:6px;animation-delay:0.5s;"></span>
+      <span class="bg-star" style="top:28%;left:70%;width:4px;height:4px;animation-delay:1.9s;"></span>
+      <span class="bg-star" style="top:14%;left:86%;width:5px;height:5px;animation-delay:0.8s;"></span>
+      <span class="bg-star" style="top:34%;left:92%;width:3.5px;height:3.5px;animation-delay:2.2s;"></span>
+      <span class="bg-star" style="top:36%;left:8%;width:4px;height:4px;animation-delay:1.5s;"></span>
+    </div>
+  </div>
+  <div class="bg-dots" aria-hidden="true"></div>
+
+  <!-- 主顯示容器 -->
+  <div class="app-shell">
+
+    <!-- 頂部狀態與快速控制列 -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="btn-city" class="pill-btn city-pill" type="button" title="切換顯示城市">
+          <span class="city-pin">📍</span>
+          <span id="city-name">香港</span>
+          <span class="city-caret">▾</span>
+        </button>
+        <div class="advice-pill" id="advice-text">正在為你準備今日可愛天氣預報⋯ ☁️</div>
+      </div>
+
+      <div class="top-right">
+        <button id="btn-schedule" class="pill-btn schedule-pill" type="button" title="設定夜間省電時段">
+          <span id="schedule-dot" class="schedule-dot"></span>
+          <span id="schedule-label">省電 23:00–07:00</span>
+        </button>
+        <button id="btn-refresh" class="pill-btn icon-btn" type="button" title="立即更新天氣" aria-label="立即更新天氣">
+          <svg class="ui-icon btn-spin-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.34-5.66"/>
+            <polyline points="20 4 20 9.5 14.5 9.5"/>
+          </svg>
+        </button>
+        <button id="btn-night-toggle" class="pill-btn icon-btn" type="button" title="立即進入夜間省電模式" aria-label="進入夜間省電模式">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/>
+          </svg>
+        </button>
+        <button id="btn-settings" class="pill-btn icon-btn" type="button" title="設定與省電指南" aria-label="開啟設定">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 中央兩大主卡：巨型可愛時鐘 + 當天天氣/氣溫/濕度 -->
+    <main class="main-stage">
+
+      <!-- 左卡：時鐘與日期 -->
+      <section class="kawaii-card clock-card" aria-label="即時時鐘">
+        <div class="date-row">
+          <div class="date-left">
+            <span id="date-text" class="date-text">----年 --月 --日</span>
+            <span id="weekday-badge" class="weekday-badge">星期一</span>
+          </div>
+          <span id="period-badge" class="period-badge">☀️ 早安</span>
+        </div>
+
+        <div class="clock-hero">
+          <div class="clock-digits-wrap">
+            <div class="clock-hm">
+              <span id="clock-hours">--</span><span class="clock-colon">:</span><span id="clock-minutes">--</span>
+            </div>
+            <div class="clock-side">
+              <span id="clock-ampm" class="clock-ampm-pill hidden">AM</span>
+              <span id="clock-seconds" class="clock-sec-pill">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="clock-footer">
+          <div class="sun-times">
+            <span class="sun-item">🌅 日出 <strong id="sunrise-time">--:--</strong></span>
+            <span class="sun-item">🌇 日落 <strong id="sunset-time">--:--</strong></span>
+          </div>
+          <div class="update-status">
+            <span id="update-dot" class="status-dot"></span>
+            <span id="update-text">載入天氣中⋯</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右卡：香港天氣先生、當天天氣與溫濕度 -->
+      <section class="kawaii-card weather-card" aria-label="香港天氣先生與當天天氣">
+        <div class="weather-card-top">
+          <span class="weather-card-title">🌤️ 香港天氣先生</span>
+          <button id="btn-wm-mode" class="weather-city-tag" type="button" title="點按預覽或切換天氣先生動作">
+            <span id="wm-mode-label">☁️ 準備出場</span>
+            <span class="city-caret">▾</span>
+          </button>
+        </div>
+
+        <div class="weather-hero">
+          <div id="hero-weather-icon" class="hero-icon-wrap" role="button" tabindex="0" title="輕觸天氣先生打招呼"></div>
+          <div class="hero-temp-col">
+            <div class="current-temp-row">
+              <span id="current-temp" class="current-temp">--</span>
+              <span id="current-temp-unit" class="current-temp-unit">°C</span>
+            </div>
+            <div id="weather-desc" class="weather-desc-pill">載入中⋯</div>
+            <div class="today-hilo">
+              <span>最高 <strong id="today-hi" class="hi-val">--°</strong></span>
+              <span>·</span>
+              <span>最低 <strong id="today-lo" class="lo-val">--°</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-bubble metric-humidity">
+            <div class="metric-label">💧 相對濕度</div>
+            <div id="metric-humidity" class="metric-value">--%</div>
+            <div class="humidity-bar-track">
+              <div id="humidity-bar" class="humidity-bar-fill"></div>
+            </div>
+            <div id="humidity-feel" class="metric-sub">測量中</div>
+          </div>
+
+          <div class="metric-bubble metric-apparent">
+            <div class="metric-label">🌡️ 體感氣溫</div>
+            <div id="metric-apparent" class="metric-value">--°</div>
+            <div id="apparent-feel" class="metric-sub">體感分析</div>
+          </div>
+
+          <div class="metric-bubble metric-rain">
+            <div class="metric-label">☔ 今日降雨</div>
+            <div id="metric-rain" class="metric-value">--%</div>
+            <div id="wind-speed" class="metric-sub">🍃 -- km/h</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部：未來一星期天氣預測 -->
+    <section class="kawaii-card forecast-section" aria-label="未來一星期天氣預測">
+      <div class="forecast-header">
+        <div class="forecast-title">🌈 未來一星期天氣預報</div>
+        <div id="week-range-note" class="forecast-range-note">7 日溫差趨勢</div>
+      </div>
+      <div id="forecast-list" class="forecast-grid">
+        <!-- 由 app.js 動態渲染 7 日預報卡 -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 夜間暫時查看浮動條 -->
+  <div id="peek-banner" class="peek-banner" role="status">
+    <span id="peek-countdown">🌙 夜間暫時查看中（60 秒後恢復省電）</span>
+    <button id="btn-peek-sleep" class="peek-action-btn" type="button">立即休眠</button>
+    <button id="btn-peek-stay" class="peek-action-btn ghost" type="button">暫不休眠</button>
+  </div>
+
+  <!-- 夜間按時間省電待機層 -->
+  <div id="night-overlay" class="night-overlay" role="button" tabindex="0" aria-label="夜間省電待機中，輕觸喚醒畫面">
+    <div id="night-clock-box" class="night-clock-box">
+      <div id="night-moon" class="night-moon-wrap"></div>
+      <div id="night-time" class="night-time">23:00</div>
+      <div id="night-meta" class="night-meta">12月14日 週一 · --° · 濕度 --%</div>
+    </div>
+    <div id="night-hint" class="night-hint">省電夜間模式中 · 輕觸螢幕暫時查看</div>
+  </div>
+
+  <!-- 可愛手帳風設定面板 -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title-text" class="modal-title">☁️ 小晴鐘設定</h2>
+        <button id="btn-modal-close" class="modal-close" type="button" aria-label="關閉設定">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="city" role="tab">🏙️ 城市與外觀</button>
+        <button class="tab-btn" type="button" data-tab="power" role="tab">🌙 按時間省電</button>
+        <button class="tab-btn" type="button" data-tab="guide" role="tab">📖 iPad 省電指南</button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Tab 1: 城市與外觀 -->
+        <div class="tab-panel active" data-panel="city">
+          <div class="setting-group">
+            <div class="setting-group-title">📍 切換天氣城市</div>
+            <div class="search-row">
+              <input id="input-city-search" class="text-input" type="text" placeholder="輸入城市名稱（例：香港、台北、東京、台中）">
+              <button id="btn-city-search" class="action-btn sky" type="button">搜尋</button>
+              <button id="btn-gps-locate" class="action-btn mint" type="button" title="透過裝置定位">定位</button>
+            </div>
+            <div id="city-search-results" class="search-results"></div>
+            <div class="setting-desc">常用城市一鍵切換：</div>
+            <div id="preset-cities" class="chip-wrap"></div>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-group-title">🎭 香港天氣先生反應（即時自動／一鍵試睇）</div>
+            <div class="setting-desc">預設會依氣溫、濕度、風速同天氣自動出場（例如 ≤15°C 打冷震、≥29°C 撥扇、≥82% 回南天），亦可隨時試睇各種動作：</div>
+            <div id="wm-preview-chips" class="chip-wrap"></div>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-group-title">🎨 可愛配色與時鐘格式</div>
+            <div class="setting-row">
+              <div>
+                <strong>配色主題</strong>
+                <div class="setting-desc">自動模式會依清晨、晴天、雨天、黃昏、夜晚柔和變色</div>
+              </div>
+              <select id="select-theme" class="select-input">
+                <option value="auto">隨時間與天氣自動變換（推薦）</option>
+                <option value="sky">奶油晴空藍</option>
+                <option value="peach">蜜桃草莓粉</option>
+                <option value="mint">抹茶薄荷綠</option>
+                <option value="lavender">療癒薰衣草</option>
+                <option value="evening">柔和星空暖夜</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>24 小時制</strong>
+                <div class="setting-desc">關閉則顯示 12 小時制（AM / PM）</div>
+              </div>
+              <label class="toggle-switch">
+                <input id="toggle-24h" type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>顯示秒數膠囊</strong>
+                <div class="setting-desc">關閉秒數可讓畫面更沉靜、再稍微省一點電</div>
+              </div>
+              <label class="toggle-switch">
+                <input id="toggle-seconds" type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>溫度單位</strong>
+              </div>
+              <select id="select-unit" class="select-input">
+                <option value="C">攝氏 (°C)</option>
+                <option value="F">華氏 (°F)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 按時間省電 -->
+        <div class="tab-panel" data-panel="power">
+          <div class="setting-group">
+            <div class="setting-group-title">🌙 自動夜間省電排程</div>
+            <div class="setting-row">
+              <div>
+                <strong>啟用按時間省電模式</strong>
+                <div class="setting-desc">在夜間時段自動暫停動畫、降低更新頻率並切換為極暗待機畫面</div>
+              </div>
+              <label class="toggle-switch">
+                <input id="toggle-night-auto" type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div><strong>開始省電時間（晚上）</strong></div>
+              <input id="input-night-start" class="time-input" type="time" value="23:00">
+            </div>
+
+            <div class="setting-row">
+              <div><strong>結束省電時間（早上）</strong></div>
+              <input id="input-night-end" class="time-input" type="time" value="07:00">
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>夜間待機顯示樣式</strong>
+                <div class="setting-desc">極暗夜鐘每 3 分鐘自動微幅漂移，避免舊螢幕殘影</div>
+              </div>
+              <select id="select-night-style" class="select-input">
+                <option value="dim-clock">極暗極簡夜鐘（推薦）</option>
+                <option value="black">純黑極致暗屏</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>夜間輕觸暫時查看時間</strong>
+                <div class="setting-desc">半夜輕觸螢幕看天氣後，幾秒自動回到省電畫面</div>
+              </div>
+              <select id="select-peek-sec" class="select-input">
+                <option value="30">30 秒</option>
+                <option value="60" selected>60 秒（推薦）</option>
+                <option value="180">3 分鐘</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-group-title">🍃 iPad mini 4（A8 晶片）專屬減負省電</div>
+            <div class="setting-row">
+              <div>
+                <strong>低耗能靜態插畫模式</strong>
+                <div class="setting-desc">白天也停用背景飄雲與圖示動畫，讓老 iPad 更涼爽省電</div>
+              </div>
+              <label class="toggle-switch">
+                <input id="toggle-low-power-anim" type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>立即測試夜間省電畫面</strong>
+                <div class="setting-desc">不用等到半夜，現在就能預覽夜間待機與輕觸喚醒效果</div>
+              </div>
+              <button id="btn-preview-night" class="action-btn dark" type="button">🌙 立即預覽夜鐘</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: iPad mini 4 省電＆防膨脹設定指南 -->
+        <div class="tab-panel" data-panel="guide">
+          <div class="guide-step">
+            <h4>① 加入主畫面（全螢幕無網址列）</h4>
+            <p>用 iPad mini 4 的 <strong>Safari</strong> 開啟本頁 → 點右上角「分享」圖示 → 選擇「<strong>加入主畫面</strong>」→ 從主畫面點開「小晴鐘」可愛圖示，即可像原生 App 一樣滿版橫放顯示。</p>
+          </div>
+
+          <div class="guide-step">
+            <h4>② 關閉系統自動鎖定</h4>
+            <p>前往 iPad「設定」→「螢幕顯示與亮度」→「自動鎖定」→ 改為「<strong>永不</strong>」。同時建議關閉通知橫幅或開啟「專注模式／勿擾模式」，避免半夜跳通知打擾。</p>
+          </div>
+
+          <div class="guide-step">
+            <h4>③ 真正省電關鍵：iPadOS「捷徑」定時降背光（強烈推薦！）</h4>
+            <p>因為 iPad mini 4 是 IPS LCD 螢幕，單靠網頁變黑無法關閉背光。請打開內建「<strong>捷徑 (Shortcuts)</strong>」App →「自動化」→「製作個人自動化」設定兩組定時（記得關閉「執行前先詢問」）：</p>
+            <ul>
+              <li><strong>晚上 23:00（與本頁省電同步）</strong>：加入「設定亮度 → <strong>0%</strong>」＋「設定白點值 → <strong>開啟</strong>」（在設定→輔助使用→顯示與文字大小先把「降低白點值」拉到 85%~95%，螢幕就會幾乎全暗、大幅省電！）。</li>
+              <li><strong>早上 07:00</strong>：加入「設定白點值 → <strong>關閉</strong>」＋「設定亮度 → <strong>55%</strong>」（依房間光線自訂）。</li>
+            </ul>
+          </div>
+
+          <div class="guide-step guide-warning">
+            <h4>④ 長插電源安全必做：防止舊電池膨脹！</h4>
+            <p>2015 年的 iPad mini 4 長期 24 小時充在 100% 容易導致<strong>電池膨脹頂爆螢幕</strong>。強烈建議搭配一個便宜的<strong>智能插座</strong>（支援 HomeKit / 捷徑）或機械定時插座，用捷徑設定「<strong>電量高於 80% 關閉插座、低於 25% 開啟插座</strong>」，安全又延長壽命！</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="icons.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
