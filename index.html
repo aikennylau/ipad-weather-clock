@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body data-theme="day">
 
@@ -71,6 +71,20 @@
         <button id="btn-night-toggle" class="pill-btn icon-btn" type="button" title="立即進入夜間省電模式" aria-label="進入夜間省電模式">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/>
+          </svg>
+        </button>
+        <button id="btn-fullscreen" class="pill-btn icon-btn" type="button" title="切換全螢幕顯示" aria-label="切換全螢幕顯示">
+          <svg class="ui-icon icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+            <path d="M16 3h3a2 2 0 0 1 2 2v3"/>
+            <path d="M8 21H5a2 2 0 0 1-2-2v-3"/>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <svg class="ui-icon icon-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h3a2 2 0 0 0 2-2V3"/>
+            <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+            <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+            <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
           </svg>
         </button>
         <button id="btn-settings" class="pill-btn icon-btn" type="button" title="設定與省電指南" aria-label="開啟設定">
@@ -233,7 +247,7 @@
 
           <div class="setting-group">
             <div class="setting-group-title">🎭 香港天氣先生反應（即時自動／一鍵試睇）</div>
-            <div class="setting-desc">預設會依氣溫、濕度、風速同天氣自動出場（例如 ≤15°C 打冷震、≥29°C 撥扇、≥82% 回南天），亦可隨時試睇各種動作：</div>
+            <div class="setting-desc">依香港氣溫比例自動出場：&lt;10°C 打冷震、10–16°C 著冷衫、17–26°C 舒適（晴黑超／陰奶茶／夜睡帽／≥82% 回南天）、27–30°C 食雪條、≥31°C 猛撥扇，遇雨霧雷風亦會即時換裝：</div>
             <div id="wm-preview-chips" class="chip-wrap"></div>
           </div>
 
@@ -394,7 +408,7 @@
   <!-- 輕提示 Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="icons.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="icons.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

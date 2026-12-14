@@ -399,6 +399,24 @@ body[data-theme="evening"] .bg-dots {
   animation: spin360 0.85s linear infinite;
 }
 
+.icon-fs-exit {
+  display: none;
+}
+
+.icon-btn.is-fullscreen {
+  background: var(--accent-sky-soft);
+  color: var(--ink);
+  border-color: rgba(107, 187, 247, 0.5);
+}
+
+.icon-btn.is-fullscreen .icon-fs-enter {
+  display: none;
+}
+
+.icon-btn.is-fullscreen .icon-fs-exit {
+  display: block;
+}
+
 /* --- 中央主區 (時鐘卡 + 當天天氣卡) --- */
 .main-stage {
   flex: 1 1 0;

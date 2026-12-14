@@ -108,26 +108,33 @@
   }
 
   /* ========================================================================
-     香港天氣先生：狀態判斷與廣東話可愛台詞
+     香港天氣先生：5 級氣溫分級 + 特殊天氣判斷與廣東話可愛台詞
+     - < 10°C：打冷震（羽絨＋冷帽＋呼白氣）
+     - 10°C – 16°C：涼浸浸（針織冷衫＋格仔頸巾＋暖手熱飲）
+     - 17°C – 26°C：舒適宜人（晴天黑超／陰天奶茶／夜晚睡帽／潮濕回南天）
+     - 27°C – 30°C：偏熱消暑（短袖衫＋食雪條降溫）
+     - >= 31°C：酷熱警告（猛撥團扇＋狂滴汗）
      ======================================================================== */
   var WEATHER_MAN_MODES = [
-    { key: 'cold', badge: '🥶 打冷震中', title: '天氣凍打冷震', lines: ['凍到騰騰震呀！記得著多件厚衫同圍頸巾 🧣', '好凍呀呼～牙骹都打緊震，飲杯熱嘢暖吓身啦 🥶', '氣溫急降，千祈唔好冷親呀！著暖啲出門口 🧤'] },
-    { key: 'hot', badge: '🥵 猛撥扇中', title: '酷熱猛撥扇', lines: ['熱到就快溶啦！猛撥扇中，記得飲多啲水呀 🥵🪭', '太陽伯伯好熱情！出街記得搽防曬同搵陰涼位 ☀️', '好熱好焗呀，返到室內涼返陣冷氣先 🧊'] },
+    { key: 'cold', badge: '🥶 打冷震中', title: '<10°C 打冷震', lines: ['跌穿 10 度凍到騰騰震呀！快啲著厚羽絨同帶暖包 🥶🧣', '好凍呀呼～牙骹都打緊震，飲杯熱嘢暖吓身啦 🧤', '嚴寒天氣！千祈唔好冷親呀，出街包到實一實 ❄️'] },
+    { key: 'chilly', badge: '🧣 涼浸浸呀', title: '10–16°C 著冷衫', lines: ['十幾度涼浸浸好有冬日感，著件冷衫圍頸巾啱啱好 🧣☕', '微冷好舒服呀，捧杯熱朱古力暖暖手先 🍫', '早晚有啲涼意，出門記得加件針織外套呀 🧥'] },
+    { key: 'warm', badge: '🍦 食雪條中', title: '27–30°C 食雪條', lines: ['廿七八度開始有啲熱，食返支雪條降降溫先 🍦☀️', '今日偏熱出少少汗，著返件清涼短袖最舒服 👕', '太陽有啲曬呀，記得飲多幾啖凍水補充水分 🥤'] },
+    { key: 'hot', badge: '🥵 猛撥扇中', title: '≥31°C 猛撥扇', lines: ['超過 31 度熱到就快溶啦！猛撥扇中，記得飲多啲水呀 🥵🪭', '酷熱天氣！出街一定要搽防曬同搵陰涼位 ☀️', '好熱好焗呀，返到室內涼返陣冷氣先 🧊'] },
     { key: 'rain', badge: '🌂 撐遮仔中', title: '落雨撐黃遮', lines: ['落緊毛毛雨呀，出門口記得袋把縮骨遮 🌂', '滴滴答答落雨中，行路小心跣腳呀 💧', '撐住把小黃遮出門，雨天都要保持好心情 ☂️'] },
     { key: 'heavy-rain', badge: '☔ 大雨頂住', title: '大雨著雨衣', lines: ['嘩！落狗屎咁大雨呀，一定要帶把大遮同小心水浸 ☔', '大雨滂沱！著好雨衣撐實把遮，盡量留喺室內安全啲 🌧️', '出面好大雨呀，返屋企記得快啲抹乾身 💦'] },
     { key: 'typhoon', badge: '💨 吹到斜晒', title: '打風雷暴', lines: ['好大風呀吹到成個人斜晒！出街小心啲呀 💨⚡', '雷公公發脾氣加狂風，記得關好門窗留喺安全地方 ⚡', '把遮都就快吹反啦！今日千祈唔好追風呀 🌪️'] },
     { key: 'humid', badge: '💧 回南天笠', title: '回南天潮濕', lines: ['回南天呀！濕度高到滴水，開部抽濕機啦好笠呀 💧😮‍💨', '周身濕漉漉咁，衫都唔易乾，記得關窗抽濕 🧺', '空氣充滿水氣，地板可能濕濕滑滑，行路小心啲 💦'] },
     { key: 'fog', badge: '🌫️ 探頭搵路', title: '大霧朦朧', lines: ['大霧到矇查查睇唔清前路呀，行路搭車慢啲小心啲 🌫️🔍', '周圍白茫茫一片，好似行緊入雲朵裡面咁 ☁️', '能見度偏低，出門預留多啲時間呀 🚌'] },
-    { key: 'sunny', badge: '😎 戴黑超中', title: '晴天戴黑超', lines: ['陽光普照好舒服呀！戴返副黑超出去行吓啦 😎☀️', '今日天氣咁靚，曬吓太陽心情都靚晒 ✨', '藍天白雲好寫意，去公園散吓步一流呀 ♪'] },
-    { key: 'cloudy', badge: '🧋 嘆奶茶中', title: '陰天嘆奶茶', lines: ['唔熱唔凍又有啲雲，嘆返杯港式熱奶茶最寫意 ☁️🧋', '微風輕輕吹，今日好適合慢慢歎個下午茶 🥐', '天空軟綿綿多雲，祝你有個輕鬆愉快嘅一日 🌤️'] },
-    { key: 'night', badge: '🌙 睡帽晚安', title: '晚安星星帽', lines: ['夜晚微涼好舒服，辛苦一日早啲休息充電啦 🌙💤', '星星出咗嚟陪你喇，今晚發個甜夢呀 ✨', '夜深啦，放鬆吓心情準備瞓覺囉 🛌'] }
+    { key: 'sunny', badge: '😎 戴黑超中', title: '17–26°C 晴天', lines: ['廿幾度陽光普照好舒服呀！戴返副黑超出去行吓啦 😎☀️', '今日天氣咁靚，曬吓太陽心情都靚晒 ✨', '藍天白雲好寫意，去公園散吓步一流呀 ♪'] },
+    { key: 'cloudy', badge: '🧋 嘆奶茶中', title: '17–26°C 陰天', lines: ['唔熱唔凍又有啲雲，嘆返杯港式熱奶茶最寫意 ☁️🧋', '微風輕輕吹，今日好適合慢慢歎個下午茶 🥐', '天空軟綿綿多雲，祝你有個輕鬆愉快嘅一日 🌤️'] },
+    { key: 'night', badge: '🌙 睡帽晚安', title: '17–26°C 晚安', lines: ['夜晚氣溫剛剛好，辛苦一日早啲休息充電啦 🌙💤', '星星出咗嚟陪你喇，今晚發個甜夢呀 ✨', '夜深啦，放鬆吓心情準備瞓覺囉 🛌'] }
   ];
 
   function getModeMeta(key) {
     for (var i = 0; i < WEATHER_MAN_MODES.length; i++) {
       if (WEATHER_MAN_MODES[i].key === key) return WEATHER_MAN_MODES[i];
     }
-    return WEATHER_MAN_MODES[7]; // sunny fallback
+    return WEATHER_MAN_MODES[9]; // sunny fallback
   }
 
   function getWeatherManState(current, daily, overrideKey) {
@@ -150,8 +157,8 @@
     if (info.mood === 'stormy' || wind >= 32) {
       return getModeMeta('typhoon');
     }
-    // 2. 下雪或天寒地凍（香港氣溫 ≤15°C 或體感 ≤14°C 就凍到打冷震！）
-    if (info.mood === 'snowy' || Math.round(temp) <= 15 || Math.round(appTemp) <= 14) {
+    // 2. 下雪或嚴寒（嚴格低過 10°C 才凍到打冷震！）
+    if (info.mood === 'snowy' || temp < 10) {
       return getModeMeta('cold');
     }
     // 3. 大雨 / 中雨
@@ -162,27 +169,35 @@
     if (info.isRainy) {
       return getModeMeta('rain');
     }
-    // 5. 酷熱天氣（香港 29°C 以上或體感 31°C 以上猛撥扇）
-    if (temp >= 29 || appTemp >= 31) {
+    // 5. 酷熱天氣（>= 31°C 或體感 >= 34°C 猛撥扇）
+    if (temp >= 31 || appTemp >= 34) {
       return getModeMeta('hot');
     }
     // 6. 大霧
     if (info.key === 'fog') {
       return getModeMeta('fog');
     }
-    // 7. 香港經典回南天超潮濕（無落雨但濕度 >= 82%）
+    // 7. 清涼偏冷（10°C – 16.9°C：著針織冷衫＋頸巾捧熱飲，舒服唔打震）
+    if (temp < 17) {
+      return getModeMeta('chilly');
+    }
+    // 8. 偏熱初夏（27°C – 30.9°C：換短袖食雪條降溫）
+    if (temp >= 27) {
+      return getModeMeta('warm');
+    }
+    // 9. 舒適 17°C – 26.9°C 且濕度 >= 82%：香港經典回南天
     if (hum >= 82) {
       return getModeMeta('humid');
     }
-    // 8. 夜晚平靜天氣 -> 戴睡帽晚安
+    // 10. 舒適 17°C – 26.9°C 夜晚 -> 戴睡帽晚安
     if (!isDay) {
       return getModeMeta('night');
     }
-    // 9. 晴天 / 晴時多雲 -> 戴黑超招積揮手
+    // 11. 舒適 17°C – 26.9°C 晴天 -> 戴黑超招積揮手
     if (info.mood === 'sunny' || info.mood === 'partly') {
       return getModeMeta('sunny');
     }
-    // 10. 陰天多雲 -> 嘆熱奶茶
+    // 12. 舒適 17°C – 26.9°C 陰天多雲 -> 嘆熱奶茶
     return getModeMeta('cloudy');
   }
 
@@ -303,6 +318,97 @@
           '<path d="M 108 84 C 115 78 126 78 130 84 C 138 82 145 87 143 94 C 141 100 131 101 124 98 C 117 100 110 95 108 84 Z" ' +
             'fill="#FFFFFF" stroke="#A6D5F7" stroke-width="2.3" opacity="0.92"/>' +
           '<circle cx="102" cy="87" r="2.8" fill="#FFFFFF" stroke="#A6D5F7" stroke-width="1.8"/>' +
+        '</g>';
+
+    } else if (key === 'chilly') {
+      // 🧣 10–16°C 涼浸浸：暖焦糖針織冷衫＋格仔頸巾＋雙手捧住暖手熱朱古力（治癒唔打震！）
+      content =
+        // 柔和冬日小星點與微風線
+        '<g class="kw-twinkle">' +
+          '<circle cx="28" cy="46" r="3.6" fill="#FFD685"/>' +
+          '<circle cx="152" cy="42" r="3.2" fill="#FFB8C6"/>' +
+          '<path d="M 22 76 Q 34 72 44 76" fill="none" stroke="#B6D6EE" stroke-width="2.6" stroke-linecap="round"/>' +
+        '</g>' +
+        '<ellipse cx="90" cy="161" rx="34" ry="6.5" fill="#8C7A72" opacity="0.16"/>' +
+        '<g class="wm-sway">' +
+          wmBasicLegs(0) +
+          // 暖焦糖針織冷衫
+          '<path d="M 64 105 C 64 95 76 94 90 94 C 104 94 116 95 116 105 L 118 136 C 118 143 107 144 90 144 C 73 144 62 143 62 136 Z" ' +
+            'fill="#F5CBA7" stroke="' + STROKE + '" stroke-width="3.3" stroke-linejoin="round"/>' +
+          // 針織直紋裝飾
+          '<line x1="76" y1="108" x2="76" y2="140" stroke="#DFAC82" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<line x1="90" y1="108" x2="90" y2="141" stroke="#DFAC82" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<line x1="104" y1="108" x2="104" y2="140" stroke="#DFAC82" stroke-width="2.2" stroke-linecap="round"/>' +
+          // 雙手暖笠笠捧住熱朱古力杯
+          '<path d="M 65 110 C 57 120 66 128 77 125" fill="none" stroke="' + STROKE + '" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<path d="M 115 110 C 123 120 114 128 103 125" fill="none" stroke="' + STROKE + '" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<g transform="translate(76,113)">' +
+            '<g class="wm-steam" fill="none" stroke="#C9B7AD" stroke-width="2.2" stroke-linecap="round">' +
+              '<path d="M 10 -4 Q 7 -11 11 -16"/>' +
+              '<path d="M 18 -3 Q 21 -10 17 -15"/>' +
+            '</g>' +
+            '<rect x="3" y="2" width="22" height="20" rx="6" fill="#FFF8EE" stroke="' + STROKE + '" stroke-width="2.7"/>' +
+            '<path d="M 8 10 Q 14 15 20 10" fill="none" stroke="#FF92A5" stroke-width="2.3" stroke-linecap="round"/>' +
+          '</g>' +
+          '<circle cx="77" cy="125" r="5" fill="#FFEAD8" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+          '<circle cx="103" cy="125" r="5" fill="#FFEAD8" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+          // 暖笠笠薄荷奶油格仔小頸巾
+          '<rect x="66" y="92" width="48" height="13" rx="6.5" fill="#8CD4B8" stroke="' + STROKE + '" stroke-width="2.9"/>' +
+          '<line x1="79" y1="93" x2="79" y2="104" stroke="#FFF7EB" stroke-width="3"/>' +
+          '<line x1="93" y1="93" x2="93" y2="104" stroke="#FFF7EB" stroke-width="3"/>' +
+          '<path d="M 101 102 L 106 119 L 114 117 L 109 101 Z" fill="#8CD4B8" stroke="' + STROKE + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+          // 溫暖微笑表情
+          wmHead(
+            '<path d="M 73 68 Q 78 63 83 68" fill="none" stroke="' + STROKE + '" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M 97 68 Q 102 63 107 68" fill="none" stroke="' + STROKE + '" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M 84 77 Q 90 83 96 77" fill="none" stroke="' + STROKE + '" stroke-width="2.7" stroke-linecap="round"/>',
+            { blushOpacity: '0.82' }
+          ) +
+        '</g>';
+
+    } else if (key === 'warm') {
+      // 🍦 27–30°C 偏熱初夏：清涼短袖衫＋微汗一滴＋開心食緊草莓薄荷雪條降溫！
+      content =
+        // 右上柔和夏陽
+        '<g class="kw-spin-slow-hot" style="transform-origin:150px 30px;">' +
+          '<line x1="150" y1="10" x2="150" y2="16" stroke="#FFBE5C" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<line x1="150" y1="44" x2="150" y2="50" stroke="#FFBE5C" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<line x1="130" y1="30" x2="136" y2="30" stroke="#FFBE5C" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<line x1="164" y1="30" x2="170" y2="30" stroke="#FFBE5C" stroke-width="3.4" stroke-linecap="round"/>' +
+        '</g>' +
+        '<circle cx="150" cy="30" r="12" fill="#FFE07D" stroke="' + STROKE + '" stroke-width="2.8"/>' +
+        '<ellipse cx="90" cy="161" rx="34" ry="6.5" fill="#8C7A72" opacity="0.16"/>' +
+        '<g class="wm-bounce">' +
+          wmBasicLegs(0) +
+          // 清涼粉藍波點短袖 T-shirt
+          wmSweaterBody('#C8EBFF', '#A2D8FA') +
+          '<circle cx="77" cy="120" r="3" fill="#FFFFFF" opacity="0.8"/>' +
+          '<circle cx="96" cy="128" r="3" fill="#FFFFFF" opacity="0.8"/>' +
+          '<circle cx="105" cy="116" r="2.6" fill="#FFFFFF" opacity="0.8"/>' +
+          // 左手自然開心伸出
+          '<path d="M 65 110 C 55 117 54 127 60 131" fill="none" stroke="' + STROKE + '" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<circle cx="60" cy="132" r="5" fill="#FFEAD8" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+          // 頭部（食雪條幸福笑＋額角一滴微汗）
+          wmHead(
+            '<circle cx="79" cy="68" r="3.4" fill="' + STROKE + '"/>' +
+            '<circle cx="77.8" cy="66.8" r="1.2" fill="#FFFFFF"/>' +
+            '<path d="M 97 68 Q 102 63 107 68" fill="none" stroke="' + STROKE + '" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M 83 77 Q 90 85 97 77 Z" fill="#FF8C9E" stroke="' + STROKE + '" stroke-width="2.3" stroke-linejoin="round"/>',
+            { blushOpacity: '0.84' }
+          ) +
+          // 一滴清涼小汗珠
+          '<path class="wm-sweat" d="M 62 54 C 59 59 59 63 62 63 C 65 63 65 59 62 54 Z" fill="#7CCCF9" stroke="' + STROKE + '" stroke-width="1.8"/>' +
+          // 右手舉住可愛草莓奶油雙色雪條！
+          '<g class="wm-wave">' +
+            '<path d="M 114 109 C 125 106 132 98 134 89" fill="none" stroke="' + STROKE + '" stroke-width="4.2" stroke-linecap="round"/>' +
+            '<rect x="132" y="81" width="5.5" height="17" rx="2.6" fill="#E5B98A" stroke="' + STROKE + '" stroke-width="2.1" transform="rotate(14 135 88)"/>' +
+            '<g transform="rotate(14 139 68)">' +
+              '<rect x="128" y="54" width="21" height="29" rx="10" fill="#FFA3B5" stroke="' + STROKE + '" stroke-width="2.7"/>' +
+              '<path d="M 129 72 L 148 72 L 148 76 C 148 80 144 82 138.5 82 C 133 82 129 80 129 76 Z" fill="#FFF7DF"/>' +
+              '<line x1="135" y1="60" x2="135" y2="69" stroke="#FFD6DF" stroke-width="2.3" stroke-linecap="round"/>' +
+            '</g>' +
+            '<circle cx="133" cy="91" r="5" fill="#FFEAD8" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+          '</g>' +
         '</g>';
 
     } else if (key === 'hot') {

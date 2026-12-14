@@ -81,6 +81,7 @@
     el.btnSchedule = $('btn-schedule');
     el.btnRefresh = $('btn-refresh');
     el.btnNightToggle = $('btn-night-toggle');
+    el.btnFullscreen = $('btn-fullscreen');
     el.btnSettings = $('btn-settings');
 
     el.dateText = $('date-text');
@@ -959,6 +960,11 @@
     }
     el.btnRefresh.addEventListener('click', function () { fetchWeather(true); });
     el.btnNightToggle.addEventListener('click', enterManualNight);
+    if (el.btnFullscreen) {
+      el.btnFullscreen.addEventListener('click', toggleFullscreen);
+    }
+    document.addEventListener('fullscreenchange', updateFullscreenButtonState);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenButtonState);
     el.btnPreviewNight.addEventListener('click', enterManualNight);
 
     el.btnModalClose.addEventListener('click', closeSettings);
@@ -1096,6 +1102,77 @@
   }
 
   /* ========================================================================
+     全螢幕切換（支援桌面瀏覽器與 iPad Safari webkitRequestFullscreen）
+     ======================================================================== */
+  function getFullscreenElement() {
+    return (
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement ||
+      null
+    );
+  }
+
+  function updateFullscreenButtonState() {
+    if (!el.btnFullscreen) return;
+    var active = Boolean(getFullscreenElement());
+    el.btnFullscreen.classList.toggle('is-fullscreen', active);
+    el.btnFullscreen.setAttribute('title', active ? '退出全螢幕' : '切換全螢幕顯示');
+    el.btnFullscreen.setAttribute('aria-label', active ? '退出全螢幕' : '切換全螢幕顯示');
+  }
+
+  function toggleFullscreen() {
+    if (window.navigator && window.navigator.standalone) {
+      showToast('目前已經在主畫面全螢幕模式囉 ✨');
+      return;
+    }
+
+    var fsEl = getFullscreenElement();
+    if (fsEl) {
+      var exitFn =
+        document.exitFullscreen ||
+        document.webkitExitFullscreen ||
+        document.mozCancelFullScreen ||
+        document.msExitFullscreen;
+      if (exitFn) {
+        try {
+          var exitRes = exitFn.call(document);
+          if (exitRes && typeof exitRes.catch === 'function') {
+            exitRes.catch(function () {});
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+      return;
+    }
+
+    var root = document.documentElement;
+    var reqFn =
+      root.requestFullscreen ||
+      root.webkitRequestFullscreen ||
+      root.mozRequestFullScreen ||
+      root.msRequestFullscreen;
+
+    if (!reqFn) {
+      showToast('此瀏覽器不支援網頁全螢幕，請用 Safari 分享 →「加入主畫面」✨');
+      return;
+    }
+
+    try {
+      var res = reqFn.call(root);
+      if (res && typeof res.catch === 'function') {
+        res.catch(function () {
+          showToast('無法進入全螢幕，可改用 Safari「加入主畫面」全螢幕顯示 ✨');
+        });
+      }
+    } catch (e) {
+      showToast('無法進入全螢幕，可改用 Safari「加入主畫面」全螢幕顯示 ✨');
+    }
+  }
+
+  /* ========================================================================
      輔助：Screen Wake Lock（支援的瀏覽器自動防休眠）& PWA Service Worker
      ======================================================================== */
   function requestScreenWakeLock() {
@@ -1129,6 +1206,7 @@
 
     syncSettingsUI();
     bindEvents();
+    updateFullscreenButtonState();
     updateClock();
     restartClockTicker();
 
