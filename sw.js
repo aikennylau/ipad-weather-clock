@@ -1,4 +1,4 @@
-var CACHE_NAME = 'sunny-clock-v3';
+var CACHE_NAME = 'sunny-clock-v4';
 var CORE_ASSETS = [
   './',
   './index.html',

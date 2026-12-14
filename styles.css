@@ -269,6 +269,23 @@ body[data-theme="evening"] .bg-dots {
   gap: 12px;
 }
 
+/* iPad Safari 全螢幕時，左上角會出現系統浮動「✕」且頂部有系統狀態列：
+   自動留出頂部安全距並把左側地點欄右移 58px，徹底避免遮擋「香港」！ */
+body.is-touch-fullscreen .app-shell,
+body.is-standalone .app-shell {
+  padding-top: 26px;
+  padding-bottom: 12px;
+}
+
+body.is-touch-fullscreen .top-left {
+  padding-left: 58px;
+}
+
+body.is-touch-fullscreen .forecast-section,
+body.is-standalone .forecast-section {
+  flex: 0 0 218px;
+}
+
 /* 大於 860px 高的桌機螢幕垂直置中 */
 @media (min-height: 880px) {
   body {

@@ -1114,9 +1114,20 @@
     );
   }
 
+  function isTouchFullscreenDevice() {
+    var ua = navigator.userAgent || '';
+    var isIpadOrIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return isIpadOrIOS || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+  }
+
   function updateFullscreenButtonState() {
-    if (!el.btnFullscreen) return;
     var active = Boolean(getFullscreenElement());
+    var isStandalone = Boolean(window.navigator && window.navigator.standalone);
+    document.body.classList.toggle('is-standalone', isStandalone);
+    document.body.classList.toggle('is-fullscreen', active);
+    document.body.classList.toggle('is-touch-fullscreen', active && isTouchFullscreenDevice());
+
+    if (!el.btnFullscreen) return;
     el.btnFullscreen.classList.toggle('is-fullscreen', active);
     el.btnFullscreen.setAttribute('title', active ? '退出全螢幕' : '切換全螢幕顯示');
     el.btnFullscreen.setAttribute('aria-label', active ? '退出全螢幕' : '切換全螢幕顯示');

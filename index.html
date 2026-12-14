@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body data-theme="day">
 
@@ -377,8 +377,12 @@
         <!-- Tab 3: iPad mini 4 省電＆防膨脹設定指南 -->
         <div class="tab-panel" data-panel="guide">
           <div class="guide-step">
-            <h4>① 加入主畫面（全螢幕無網址列）</h4>
-            <p>用 iPad mini 4 的 <strong>Safari</strong> 開啟本頁 → 點右上角「分享」圖示 → 選擇「<strong>加入主畫面</strong>」→ 從主畫面點開「小晴鐘」可愛圖示，即可像原生 App 一樣滿版橫放顯示。</p>
+            <h4>① 做到 100% 真正無狀態列全螢幕（隱藏時間／日期／Wi-Fi／電量）</h4>
+            <p>Apple 系統限制 Safari 網頁與「加入主畫面」皆無法隱藏最頂端的系統狀態列（時間、日期、Wi-Fi、電量）。若想<strong>徹底隱藏頂部全部系統圖示與左上角 ✕</strong>：</p>
+            <ul>
+              <li><strong>最徹底方案（推薦）</strong>：在 iPad App Store 下載支援 iPadOS 14/15 的免費全螢幕 Kiosk 瀏覽器（例如搜尋 <strong>Kiosk - fullscreen browser</strong>），貼入本頁網址並開啟 <strong>Hide Status Bar</strong>；再於 iPad「設定 → 輔助使用 → 引導使用模式」連按三下 Home 鍵即可連同頂部 <code>•••</code> 一併隱藏。</li>
+              <li><strong>免裝 App 方案</strong>：用 Safari 點「分享 → <strong>加入主畫面</strong>」從桌面開啟，可消除左上角 ✕ 按鈕（頂部系統狀態列仍會保留）。</li>
+            </ul>
           </div>
 
           <div class="guide-step">
@@ -408,7 +412,7 @@
   <!-- 輕提示 Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="icons.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="icons.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
